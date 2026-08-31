@@ -1,0 +1,27 @@
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+cus_data = pd.read_csv('/kaggle/input/datasets/sasikalanagarajan/customer-satisfaction-and-repeat-purchase-dataset/customer_satisfaction_repeat_purchase.csv')
+
+cus_cross_tbl = pd.crosstab(cus_data['Satisfaction_Level'], cus_data['Repeat_Purchase'])
+print(cus_cross_tbl)
+
+sns.countplot(x=cus_data['Satisfaction_Level'])
+sns.countplot(x=cus_data['Repeat_Purchase'])
+
+cus_cross_tbl.plot(kind = 'bar')
+plt.title("Repeat Purchases by Satisfaction Level")
+plt.xlabel("Satisfaction Level")
+plt.ylabel("Number of Customers")
+plt.show()
+
+cus_cross_tbl.plot(kind = 'bar', stacked = True)
+plt.title("Repeat Purchases by Satisfaction Level")
+plt.xlabel("Satisfaction Level")
+plt.ylabel("Number of Customers")
+plt.xticks(rotation=0)
+plt.legend(title="Repeat Purchase")
+plt.tight_layout()
+plt.show()
