@@ -1,0 +1,26 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+import numpy as np
+
+car_data = pd.read_csv("/kaggle/input/datasets/adhurimquku/ford-car-price-prediction/ford.csv")
+
+car_data.isnull().sum()
+car_data.duplicated().sum()
+car_data = car_data.drop_duplicates()
+car_data.duplicated().sum()
+
+car_data_numerical = car_data.select_dtypes(include="number")
+print(car_data_numerical.columns)
+car_data_numerical.info()
+
+car_data_imp_features = car_data[['engineSize', 'mpg', 'price']]
+
+corr_matrix = car_data_imp_features.corr()
+print(corr_matrix)
+
+sns.pairplot(car_data_imp_features)
+plt.show()
+
+sns.heatmap(corr_matrix, annot=True)
+plt.show()
