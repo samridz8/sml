@@ -1,0 +1,27 @@
+import numpy as np
+from scipy import stats
+
+n=20
+sample_mean=8
+sample_std=2
+mu0=0
+alpha=0.05
+
+std_err = sample_std/np.sqrt(n)
+t_statistic = (sample_mean-mu0)/std_err
+
+df = n-1
+
+p_value = 2*stats.t.sf(abs(t_statistic), df)
+t_critical = stats.t.ppf(1-alpha/2, df)
+
+print("t-statistic: ",t_statistic)
+print("p-value: ", p_value)
+print("t-critical", t_critical)
+
+if(p_value<alpha):
+    print("reject H0")
+    print("")
+else:
+    print("Failed to reject H0")
+    print("")
