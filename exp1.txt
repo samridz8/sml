@@ -1,0 +1,31 @@
+import pandas as pd
+from matplotlib import pyplot as plt
+
+house_data = pd.read_csv("/kaggle/input/datasets/juhibhojani/house-price/house_prices.csv")
+
+house_data.shape
+house_data.info()
+house_data.describe()
+
+Price = house_data["Price (in rupees)"]
+Price.head()
+Price = Price.dropna() 
+Price
+
+plt.boxplot(Price)
+plt.show()
+
+Q1 = Price.quantile(.25)
+Q2 = Price.quantile(.5)
+Q3 = Price.quantile(.75)
+Q1, Q2, Q3
+
+IQR = Q3 - Q1
+IQR
+
+lower_limit = Q1 - 1.5 * IQR
+upper_limit = Q3 + 1.5 * IQR
+lower_limit, upper_limit
+
+Outliers = Price[(Price < lower_limit) | (Price > upper_limit)]
+Outliers
