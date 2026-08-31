@@ -1,0 +1,24 @@
+import numpy as np
+from statsmodels.stats.proportion import proportions_ztest
+
+n_A, sales_A = 1000, 120
+n_B, sales_B = 1200, 150
+
+successes = np.array([sales_A, sales_B])
+sample = np.array([n_A, n_B])
+
+z_stat, p_value = proportions_ztest(successes, sample)
+
+print("A/B test result: ")
+print(f"Conversion of A: {sales_A/n_A:.4f}")
+print(f"Conversion of B: {sales_B/n_B:.4f}")
+print(f"z-statistics: {z_stat:.4f}")
+print(f"p-value: {p_value:.4f}")
+
+alpha = 0.05
+if(p_value< alpha):
+  print("reject H0")
+  print("There is significant difference between conversion of A and B")
+else:
+  print("failed to reject hypothesis")
+  print("There is no significant difference between conversion of A and B")
