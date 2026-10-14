@@ -1,0 +1,19 @@
+import pandas as pd
+import statsmodels.formula.api as smf
+
+df = pd.DataFrame({
+    "Experience": [1, 2, 3, 4, 5, 6, 7, 8, 9],
+    "Education": ["High School", "Bachelor's", "Master's",
+                  "High School", "Bachelor's", "Master's",
+                  "High School", "Bachelor's", "Master's"],
+    "Salary": [30000, 35000, 45000, 38000, 45000, 55000, 42000, 52000, 65000]
+})
+
+model = smf.ols("Salary ~ Experience + C(Education)", data=df).fit()
+new_data = pd.DataFrame({
+    "Experience": [5, 5, 5],
+    "Education": ["High School", "Bachelor's", "Master's"]
+})
+print(new_data.assign(Predicted_Salary=model.predict(new_data)))
+print("\nRegression Results:")
+print(model.summary())
